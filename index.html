@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunil Kumar Kranti | Sarpanch, Gram Panchayat Longwala</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: {
+                            50: '#FFF8F0',
+                            100: '#FFEDD5',
+                            500: '#FF6F00',
+                            600: '#E65100',
+                            700: '#C2410C',
+                        },
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        },
+                        gold: {
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B5952F',
+                        },
+                        cream: '#FFF8F0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle decorative pattern for hero and badges */
+        .hero-pattern {
+            background-color: #1E293B;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 111, 0, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        .nav-link.active {
+            color: #E65100;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #E65100;
+            transition: width .25s ease;
+        }
+        .gallery-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-saffron-500 selection:text-white">
+
+    <!-- Top Tricolor / Saffron Accent Strip -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-saffron-600 via-gold-500 to-navy-800"></div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-saffron-600 to-saffron-500 flex items-center justify-center text-white shadow-md shadow-saffron-500/20 group-hover:scale-105 transition-transform">
+                        <span class="font-bold text-lg tracking-tight">SK</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-navy-800 text-base sm:text-lg leading-tight" data-i18n="nav_brand">Sunil Kranti</span>
+                        <span class="text-xs font-medium text-saffron-600 tracking-wide uppercase" data-i18n="nav_subbrand">Sarpanch Longwala</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#home" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors active" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors" data-i18n="nav_about">About</a>
+                    <a href="#achievements" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors" data-i18n="nav_achievements">Achievements</a>
+                    <a href="#vision" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors" data-i18n="nav_vision">Vision</a>
+                    <a href="#gallery" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors" data-i18n="nav_gallery">Gallery</a>
+                    <a href="#connect" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors" data-i18n="nav_connect">Citizen Connect</a>
+                    <a href="#contact" class="nav-link text-sm text-slate-700 hover:text-saffron-600 transition-colors" data-i18n="nav_contact">Contact</a>
+                </nav>
+
+                <!-- Language Toggle & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <!-- EN / HI Toggle -->
+                    <button id="langToggle" onclick="toggleLanguage()" class="flex items-center space-x-1.5 px-3 py-2 rounded-full border border-orange-200 bg-orange-50/70 hover:bg-orange-100 text-navy-800 text-xs sm:text-sm font-semibold transition-all shadow-sm" title="Switch Language / भाषा बदलें">
+                        <i data-lucide="globe" class="w-4 h-4 text-saffron-600"></i>
+                        <span id="langLabel">हिन्दी / EN</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-navy-800 hover:bg-orange-50 transition-colors" aria-label="Toggle Menu">
+                        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-orange-100 shadow-lg">
+            <div class="px-4 py-4 space-y-1.5">
+                <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_home">Home</a>
+                <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_about">About</a>
+                <a href="#achievements" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_achievements">Achievements</a>
+                <a href="#vision" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_vision">Vision</a>
+                <a href="#gallery" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_gallery">Gallery</a>
+                <a href="#connect" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_connect">Citizen Connect</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-saffron-600" data-i18n="nav_contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Soft Gradient Glow -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-96 h-96 bg-saffron-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-500/40 backdrop-blur-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-saffron-500 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium text-gold-400 tracking-wide" data-i18n="hero_badge">ग्राम पंचायत लोंगवाला • पंचायत समिति सादुलशहर</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                        <span data-i18n="hero_name">Sunil Kumar Kranti</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl font-semibold text-saffron-100 mb-5" data-i18n="hero_title">
+                        Sarpanch, Gram Panchayat Longwala | Leader, Sarpanch Sangh Rajasthan
+                    </p>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8" data-i18n="hero_tagline">
+                        Dedicated to Rural Development, Transparency & Empowering Every Citizen of Longwala. Working together with farmers, youth, and village elders to build a prosperous and self-reliant panchayat.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#connect" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-saffron-600 to-saffron-500 hover:from-saffron-700 hover:to-saffron-600 text-white font-semibold shadow-lg shadow-saffron-600/30 transition-all transform hover:-translate-y-0.5">
+                            <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+                            <span data-i18n="hero_cta_1">Share a Grievance / Connect</span>
+                        </a>
+                        <a href="#achievements" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold backdrop-blur-sm transition-all">
+                            <i data-lucide="award" class="w-5 h-5 text-gold-400"></i>
+                            <span data-i18n="hero_cta_2">Explore Achievements</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Portrait Placeholder Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Decorative Gold Frame Offset -->
+                        <div class="absolute -inset-2.5 rounded-3xl bg-gradient-to-tr from-gold-500/40 via-saffron-500/30 to-transparent blur-sm"></div>
+                        <div class="relative rounded-3xl overflow-hidden bg-slate-800 border-2 border-gold-500/50 shadow-2xl aspect-[4/5] flex flex-col items-center justify-center">
+                            <!-- Portrait Image Placeholder (Ready to swap with IMG_9491.jpg) -->
+                            <img src="IMG_9491.jpg" alt="Sunil Kumar Kranti - Sarpanch Longwala"
+                                 onerror="this.style.display='none'; document.getElementById('heroPortraitFallback').style.display='flex';"
+                                 class="w-full h-full object-cover object-top">
+                            
+                            <!-- Fallback Artwork if IMG_9491.jpg is not yet placed in folder -->
+                            <div id="heroPortraitFallback" style="display: none;" class="w-full h-full flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-slate-800 to-navy-900">
+                                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-saffron-600/20 to-gold-500/20 border-2 border-gold-500/60 flex items-center justify-center mb-5 shadow-inner">
+                                    <svg class="w-16 h-16 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                    </svg>
+                                </div>
+                                <p class="text-gold-400 font-semibold text-base mb-1">Sunil Kumar Kranti</p>
+                                <p class="text-slate-400 text-xs mb-4">Portrait Placeholder (IMG_9491.jpg)</p>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-slate-300">
+                                    Sarpanch • Longwala
+                                </span>
+                            </div>
+
+                            <!-- Bottom Overlay Name Badge -->
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-900 via-navy-900/90 to-transparent pt-12 pb-5 px-5">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-white font-bold text-base" data-i18n="hero_badge_name">श्री सुनील कुमार क्रान्ति</p>
+                                        <p class="text-gold-400 text-xs font-medium" data-i18n="hero_badge_role">यशस्वी सरपंच • लोंगवाला</p>
+                                    </div>
+                                    <div class="w-9 h-9 rounded-full bg-saffron-600/90 flex items-center justify-center text-white shadow">
+                                        <i data-lucide="check-badge" class="w-5 h-5"></i>
+                                        <i data-lucide="award" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Key Highlights / Stats Bar -->
+    <section class="relative z-20 -mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-orange-100 p-6 sm:p-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y-2 lg:divide-y-0 lg:divide-x divide-orange-100">
+                <!-- Stat 1 -->
+                <div class="flex flex-col items-center text-center pt-2 lg:pt-0">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-saffron-600 flex items-center justify-center mb-3">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-navy-800" data-i18n="stat1_title">Yashasvi Sarpanch</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="stat1_sub">Patrika & UltraTech Awardee</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="flex flex-col items-center text-center pt-4 lg:pt-0 lg:pl-4">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-saffron-600 flex items-center justify-center mb-3">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-navy-800" data-i18n="stat2_title">Active SSR Leader</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="stat2_sub">Sarpanch Sangh Rajasthan</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="flex flex-col items-center text-center pt-4 lg:pt-0 lg:pl-4">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-saffron-600 flex items-center justify-center mb-3">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-navy-800" data-i18n="stat3_title">Sadulshahar</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="stat3_sub">Panchayat Samiti, Rajasthan</p>
+                </div>
+                <!-- Stat 4 -->
+                <div class="flex flex-col items-center text-center pt-4 lg:pt-0 lg:pl-4">
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-saffron-600 flex items-center justify-center mb-3">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-navy-800" data-i18n="stat4_title">100% Transparency</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="stat4_sub">Accountable Public Service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About Sunil Kranti -->
+    <section id="about" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Image / Visual Side -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-slate-100 aspect-[4/3]">
+                        <img src="IMG_9479.jpg" alt="Sunil Kranti with Sarpanch Sangh Rajasthan"
+                             onerror="this.style.display='none'; document.getElementById('aboutFallback').style.display='flex';"
+                             class="w-full h-full object-cover">
+                        <div id="aboutFallback" style="display: none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-orange-100 to-amber-50">
+                            <i data-lucide="landmark" class="w-14 h-14 text-saffron-600 mb-3"></i>
+                            <p class="font-bold text-navy-800">Grassroots Leadership</p>
+                            <p class="text-xs text-slate-600 mt-1">Photo Placeholder: IMG_9479.jpg</p>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-md border border-orange-100">
+                            <p class="text-xs font-semibold text-saffron-600 uppercase tracking-wider" data-i18n="about_card_tag">Public Service Motto</p>
+                            <p class="text-sm font-bold text-navy-800 mt-0.5 font-hindi" data-i18n="about_card_motto">"सबका साथ, लोंगवाला का विकास — पारदर्शी और सशक्त ग्राम पंचायत"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biography Content -->
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-saffron-700 text-xs font-bold uppercase tracking-wider mb-4" data-i18n="about_tag">About The Leader</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800 mb-6 leading-tight" data-i18n="about_heading">
+                        Committed to Grassroots Transformation in Longwala
+                    </h2>
+                    <div class="space-y-4 text-slate-600 text-base leading-relaxed">
+                        <p data-i18n="about_p1">
+                            <strong>Sunil Kumar Kranti</strong> serves as the dedicated Sarpanch of <strong>Gram Panchayat Longwala</strong> under Panchayat Samiti Sadulshahar, Rajasthan. Known for his approachable leadership and unwavering commitment to village elders, farmers, and youth, he has consistently prioritized practical development and transparent governance.
+                        </p>
+                        <p data-i18n="about_p2">
+                            Beyond the village, he plays an active role in <strong>Sarpanch Sangh Rajasthan (SSR)</strong>, uniting rural representatives to advocate for stronger panchayat rights, better rural funding, and streamlined policy support. Through regular dialogue with senior state-level leaders and local administrative bodies, he ensures that Longwala’s voice is heard at every level.
+                        </p>
+                        <p data-i18n="about_p3">
+                            His impactful work in village infrastructure, road connectivity, and construction quality earned him recognition under the prestigious <strong>Yashasvi Sarpanch</strong> campaign jointly organized by <strong>Rajasthan Patrika & UltraTech Cement</strong>.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-start space-x-3 p-4 rounded-2xl bg-white border border-orange-100 shadow-sm">
+                            <div class="p-2 rounded-lg bg-orange-50 text-saffron-600 shrink-0">
+                                <i data-lucide="handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm" data-i18n="about_pt1_title">Direct Citizen Connect</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-i18n="about_pt1_sub">Open-door approach for every villager and ward.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-4 rounded-2xl bg-white border border-orange-100 shadow-sm">
+                            <div class="p-2 rounded-lg bg-orange-50 text-saffron-600 shrink-0">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm" data-i18n="about_pt2_title">State-Level Advocacy</h4>
+                                <p class="text-xs text-slate-500 mt-0.5" data-i18n="about_pt2_sub">Representing rural needs via Sarpanch Sangh Rajasthan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Achievements & Recognition -->
+    <section id="achievements" class="py-20 lg:py-24 bg-white border-y border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-saffron-700 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="ach_tag">Milestones & Honors</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800 mb-4" data-i18n="ach_heading">Achievements & Recognition</h2>
+                <p class="text-slate-600" data-i18n="ach_sub">Delivering measurable progress through dedication, collective leadership, and recognized excellence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card 1 -->
+                <div class="group p-7 rounded-3xl bg-cream border border-orange-100 hover:border-saffron-500/50 hover:shadow-lg transition-all flex flex-col sm:flex-row gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500 to-saffron-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-saffron-600 uppercase tracking-wider">Rajasthan Patrika & UltraTech Cement</span>
+                        <h3 class="text-xl font-bold text-navy-800 mt-1 mb-2" data-i18n="ach1_title">Yashasvi Sarpanch Award</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ach1_desc">
+                            Honored under the prestigious Yashasvi Sarpanch campaign for exemplary leadership in village development, durable infrastructure, and technical construction works in Gram Panchayat Longwala.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group p-7 rounded-3xl bg-cream border border-orange-100 hover:border-saffron-500/50 hover:shadow-lg transition-all flex flex-col sm:flex-row gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-800 to-slate-700 text-gold-400 flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="users-round" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-saffron-600 uppercase tracking-wider">State Representative</span>
+                        <h3 class="text-xl font-bold text-navy-800 mt-1 mb-2" data-i18n="ach2_title">Sarpanch Sangh Rajasthan (SSR)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ach2_desc">
+                            Active leader uniting sarpanches across the state to champion the voice, constitutional rights, and developmental autonomy of rural representatives across Rajasthan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group p-7 rounded-3xl bg-cream border border-orange-100 hover:border-saffron-500/50 hover:shadow-lg transition-all flex flex-col sm:flex-row gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-saffron-600 to-saffron-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="megaphone" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-saffron-600 uppercase tracking-wider">Policy & Governance</span>
+                        <h3 class="text-xl font-bold text-navy-800 mt-1 mb-2" data-i18n="ach3_title">State & Local Engagement</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ach3_desc">
+                            Consistent and constructive dialogue with senior state leaders and Panchayat Samiti Sadulshahar to secure funding, infrastructure sanctions, and policy support for the region.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group p-7 rounded-3xl bg-cream border border-orange-100 hover:border-saffron-500/50 hover:shadow-lg transition-all flex flex-col sm:flex-row gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="sun" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-saffron-600 uppercase tracking-wider">Village Development</span>
+                        <h3 class="text-xl font-bold text-navy-800 mt-1 mb-2" data-i18n="ach4_title">Grassroots Infrastructure & Works</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ach4_desc">
+                            Focused execution of clean paved roads, reliable drinking water supply, solar street lighting, proper drainage networks, and direct support initiatives for local farmers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Vision for Longwala -->
+    <section id="vision" class="py-20 lg:py-24 bg-navy-800 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-saffron-600/20 border border-saffron-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="vis_tag">Future Roadmap</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4" data-i18n="vis_heading">Vision for Longwala</h2>
+                <p class="text-slate-300" data-i18n="vis_sub">A comprehensive four-pillar plan to make Gram Panchayat Longwala a model village in Rajasthan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-saffron-600/20 text-saffron-500 flex items-center justify-center mb-5">
+                        <i data-lucide="route" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="vis1_title">Rural Infrastructure & Roads</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="vis1_desc">
+                        All-weather interlocking roads, underground drainage, solar lighting, and modernized public spaces across every ward.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-5">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="vis2_title">Education & Youth Empowerment</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="vis2_desc">
+                        Upgrading village schools, sports facilities, digital libraries, and skill development guidance for Longwala’s youth.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="vis3_title">Agriculture & Farmer Welfare</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="vis3_desc">
+                        Ensuring timely irrigation support, water conservation, Kisan awareness camps, and smooth access to government schemes.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition-all backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center mb-5">
+                        <i data-lucide="laptop" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="vis4_title">Digital Gram Panchayat</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="vis4_desc">
+                        100% transparent public works tracking, swift online citizen grievance redressal, and paperless panchayat services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Media & Events Gallery -->
+    <section id="gallery" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-saffron-700 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="gal_tag">Public Life</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-800" data-i18n="gal_heading">Media & Events Gallery</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="galleryFilters">
+                    <button onclick="filterGallery('all', this)" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-saffron-600 text-white shadow-sm transition-all" data-i18n="gal_f_all">All</button>
+                    <button onclick="filterGallery('awards', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-orange-200 hover:bg-orange-50 transition-all" data-i18n="gal_f_awards">Awards</button>
+                    <button onclick="filterGallery('rallies', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-orange-200 hover:bg-orange-50 transition-all" data-i18n="gal_f_rallies">Rallies & Meetings</button>
+                    <button onclick="filterGallery('leadership', this)" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-orange-200 hover:bg-orange-50 transition-all" data-i18n="gal_f_leadership">Leadership</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="galleryGrid">
+                <!-- Gallery Item 1: Award -->
+                <div class="gallery-card group bg-white rounded-3xl overflow-hidden shadow-md border border-orange-100" data-category="awards">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="IMG_9481.jpg" alt="Yashasvi Sarpanch Award" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-amber-100 to-orange-50">
+                            <i data-lucide="trophy" class="w-12 h-12 text-gold-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-navy-800">IMG_9481.jpg</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold-500 text-navy-900 text-[11px] font-bold uppercase">Award</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-800 text-base mb-1">Yashasvi Sarpanch Award</h3>
+                        <p class="text-xs text-slate-500">Honored by Rajasthan Patrika & UltraTech Cement for village development works.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2: Leadership -->
+                <div class="gallery-card group bg-white rounded-3xl overflow-hidden shadow-md border border-orange-100" data-category="leadership">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="IMG_9480.jpg" alt="Meeting Senior State Leadership" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-200 to-orange-50">
+                            <i data-lucide="handshake" class="w-12 h-12 text-saffron-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-navy-800">IMG_9480.jpg</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-800 text-white text-[11px] font-bold uppercase">Leadership</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-800 text-base mb-1">Senior State Leadership Meet</h3>
+                        <p class="text-xs text-slate-500">Constructive dialogue with senior state leaders for Longwala’s development.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3: Rallies -->
+                <div class="gallery-card group bg-white rounded-3xl overflow-hidden shadow-md border border-orange-100" data-category="rallies">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="IMG_9492.jpg" alt="Public Rally Longwala" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-orange-100 to-red-50">
+                            <i data-lucide="mic" class="w-12 h-12 text-saffron-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-navy-800">IMG_9492.jpg</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-saffron-600 text-white text-[11px] font-bold uppercase">Rally</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-800 text-base mb-1">Addressing Village Elders & Rally</h3>
+                        <p class="text-xs text-slate-500">Speaking at a public rally alongside respected elders in Longwala.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4: Leadership / SSR -->
+                <div class="gallery-card group bg-white rounded-3xl overflow-hidden shadow-md border border-orange-100" data-category="leadership">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="IMG_9479.jpg" alt="Sarpanch Sangh Rajasthan Oath" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-amber-50 to-orange-100">
+                            <i data-lucide="users" class="w-12 h-12 text-navy-800 mb-2"></i>
+                            <span class="text-xs font-semibold text-navy-800">IMG_9479.jpg</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-800 text-white text-[11px] font-bold uppercase">SSR</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-800 text-base mb-1">Sarpanch Sangh Rajasthan (SSR)</h3>
+                        <p class="text-xs text-slate-500">Oath ceremony and executive meeting with fellow rural leaders.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5: Panchayat Samiti -->
+                <div class="gallery-card group bg-white rounded-3xl overflow-hidden shadow-md border border-orange-100" data-category="rallies">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="IMG_9487.jpg" alt="Panchayat Samiti Sadulshahar Event" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-orange-50 to-amber-100">
+                            <i data-lucide="landmark" class="w-12 h-12 text-saffron-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-navy-800">IMG_9487.jpg</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-saffron-600 text-white text-[11px] font-bold uppercase">Event</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-800 text-base mb-1">Panchayat Samiti Sadulshahar</h3>
+                        <p class="text-xs text-slate-500">Honoring local representatives and reviewing regional development plans.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6: Zila Parishad Public Meeting -->
+                <div class="gallery-card group bg-white rounded-3xl overflow-hidden shadow-md border border-orange-100" data-category="rallies">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="IMG_9488.jpg" alt="Community Gathering Zila Parishad" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-100 to-orange-100">
+                            <i data-lucide="megaphone" class="w-12 h-12 text-navy-800 mb-2"></i>
+                            <span class="text-xs font-semibold text-navy-800">IMG_9488.jpg</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-saffron-600 text-white text-[11px] font-bold uppercase">Gathering</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-navy-800 text-base mb-1">Community & Zila Parishad Meet</h3>
+                        <p class="text-xs text-slate-500">Large public gathering addressing local infrastructure and citizen priorities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Citizen Connect / Grievance Form -->
+    <section id="connect" class="py-20 lg:py-24 bg-white border-t border-orange-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream rounded-3xl shadow-xl border border-orange-100 overflow-hidden grid grid-cols-1 lg:grid-cols-5">
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-2 bg-navy-800 text-white p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-saffron-600/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-4" data-i18n="con_tag">Citizen Connect</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-4 leading-tight" data-i18n="con_heading">Share a Suggestion or Grievance</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8" data-i18n="con_sub">
+                            Every citizen of Gram Panchayat Longwala matters. Submit your development requests, ward issues, or feedback directly to the Sarpanch office.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-slate-200">
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+                            <span>Gram Panchayat Bhawan, Longwala,<br>Panchayat Samiti Sadulshahar, Rajasthan</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-gold-400 shrink-0"></i>
+                            <span data-i18n="con_hours">Mon – Sat: 9:30 AM – 5:30 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Panel -->
+                <div class="lg:col-span-3 p-8 sm:p-10">
+                    <form id="grievanceForm" onsubmit="handleGrievanceSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-1.5" data-i18n="form_name">Full Name *</label>
+                                <input type="text" required placeholder="e.g., Ramesh Kumar" class="w-full px-4 py-3 rounded-xl bg-white border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-1.5" data-i18n="form_ward">Ward Number *</label>
+                                <input type="text" required placeholder="e.g., Ward 04" class="w-full px-4 py-3 rounded-xl bg-white border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-1.5" data-i18n="form_phone">Phone Number *</label>
+                                <input type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl bg-white border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-1.5" data-i18n="form_cat">Issue Category *</label>
+                                <select required class="w-full px-4 py-3 rounded-xl bg-white border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all">
+                                    <option value="">Select Category</option>
+                                    <option value="roads">Roads & Drainage</option>
+                                    <option value="water">Drinking Water Supply</option>
+                                    <option value="lighting">Solar / Street Lighting</option>
+                                    <option value="agriculture">Agriculture & Farmers</option>
+                                    <option value="education">School & Youth</option>
+                                    <option value="suggestion">General Suggestion</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-1.5" data-i18n="form_msg">Message / Details *</label>
+                            <textarea rows="4" required placeholder="Briefly describe your request, grievance, or suggestion..." class="w-full px-4 py-3 rounded-xl bg-white border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-saffron-600 to-saffron-500 hover:from-saffron-700 hover:to-saffron-600 text-white font-bold text-sm shadow-lg shadow-saffron-500/25 transition-all flex items-center justify-center space-x-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span data-i18n="form_submit">Submit to Sarpanch Office</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer id="contact" class="bg-navy-900 text-slate-300 pt-16 pb-8 border-t-4 border-saffron-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-saffron-600 flex items-center justify-center text-white font-bold">SK</div>
+                        <div>
+                            <p class="text-white font-bold text-lg leading-none">Sunil Kumar Kranti</p>
+                            <p class="text-gold-400 text-xs mt-1">Sarpanch, Gram Panchayat Longwala</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Panchayat Samiti Sadulshahar, Rajasthan. Active Leader, Sarpanch Sangh Rajasthan (SSR). Dedicated to transparent and inclusive rural development.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-gold-400 transition-colors">About Sunil Kranti</a></li>
+                        <li><a href="#achievements" class="hover:text-gold-400 transition-colors">Achievements & Awards</a></li>
+                        <li><a href="#vision" class="hover:text-gold-400 transition-colors">Vision for Longwala</a></li>
+                        <li><a href="#gallery" class="hover:text-gold-400 transition-colors">Media & Events Gallery</a></li>
+                        <li><a href="#connect" class="hover:text-gold-400 transition-colors">Citizen Connect Form</a></li>
+                    </ul>
+                </div>
+
+                <!-- Office & Social -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Official Office</h4>
+                    <p class="text-sm text-slate-400 mb-2">Gram Panchayat Bhawan, Longwala</p>
+                    <p class="text-sm text-slate-400 mb-4">Panchayat Samiti Sadulshahar, Rajasthan</p>
+                    <div class="flex items-center space-x-3 mt-4">
+                        <a href="#connect" class="w-10 h-10 rounded-full bg-white/10 hover:bg-saffron-600 flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#connect" class="w-10 h-10 rounded-full bg-white/10 hover:bg-saffron-600 flex items-center justify-center text-white transition-colors" aria-label="Twitter">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#connect" class="w-10 h-10 rounded-full bg-white/10 hover:bg-saffron-600 flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>© 2026 Official Website of Sunil Kumar Kranti, Sarpanch Longwala. All rights reserved.</p>
+                <p class="font-hindi text-gold-400/90">ग्राम पंचायत लोंगवाला • सरपंच संघ राजस्थान (SSR)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Instant Confirmation Toast / Modal -->
+    <div id="toastModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-navy-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border border-orange-100 transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy-800 mb-2" data-i18n="toast_title">Submission Received!</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="toast_desc">
+                Thank you for reaching out to Gram Panchayat Longwala. Your grievance/suggestion has been logged for review by Sunil Kumar Kranti’s office.
+            </p>
+            <button onclick="closeToast()" class="px-8 py-3 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm transition-all">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Gallery Filtering
+        function filterGallery(category, btnElement) {
+            // Update active button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-saffron-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-orange-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-slate-600', 'border', 'border-orange-200');
+            btnElement.classList.add('bg-saffron-600', 'text-white', 'shadow-sm');
+
+            // Filter cards
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Grievance Form Submission
+        function handleGrievanceSubmit(e) {
+            e.preventDefault();
+            const modal = document.getElementById('toastModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            e.target.reset();
+        }
+        function closeToast() {
+            const modal = document.getElementById('toastModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Active Navigation Highlight on Scroll
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            sections.forEach(sec => {
+                const sectionTop = sec.offsetTop - 130;
+                if (window.scrollY >= sectionTop) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Bilingual EN / HI Translation Dictionary
+        const translations = {
+            en: {
+                nav_brand: "Sunil Kranti",
+                nav_subbrand: "Sarpanch Longwala",
+                nav_home: "Home",
+                nav_about: "About",
+                nav_achievements: "Achievements",
+                nav_vision: "Vision",
+                nav_gallery: "Gallery",
+                nav_connect: "Citizen Connect",
+                nav_contact: "Contact",
+                hero_badge: "ग्राम पंचायत लोंगवाला • पंचायत समिति सादुलशहर",
+                hero_name: "Sunil Kumar Kranti",
+                hero_title: "Sarpanch, Gram Panchayat Longwala | Leader, Sarpanch Sangh Rajasthan",
+                hero_tagline: "Dedicated to Rural Development, Transparency & Empowering Every Citizen of Longwala. Working together with farmers, youth, and village elders to build a prosperous and self-reliant panchayat.",
+                hero_cta_1: "Share a Grievance / Connect",
+                hero_cta_2: "Explore Achievements",
+                stat1_title: "Yashasvi Sarpanch",
+                stat1_sub: "Patrika & UltraTech Awardee",
+                stat2_title: "Active SSR Leader",
+                stat2_sub: "Sarpanch Sangh Rajasthan",
+                stat3_title: "Sadulshahar",
+                stat3_sub: "Panchayat Samiti, Rajasthan",
+                stat4_title: "100% Transparency",
+                stat4_sub: "Accountable Public Service",
+                about_tag: "About The Leader",
+                about_heading: "Committed to Grassroots Transformation in Longwala",
+                about_p1: "Sunil Kumar Kranti serves as the dedicated Sarpanch of Gram Panchayat Longwala under Panchayat Samiti Sadulshahar, Rajasthan. Known for his approachable leadership and unwavering commitment to village elders, farmers, and youth, he has consistently prioritized practical development and transparent governance.",
+                about_p2: "Beyond the village, he plays an active role in Sarpanch Sangh Rajasthan (SSR), uniting rural representatives to advocate for stronger panchayat rights, better rural funding, and streamlined policy support. Through regular dialogue with senior state-level leaders and local administrative bodies, he ensures that Longwala’s voice is heard at every level.",
+                about_p3: "His impactful work in village infrastructure, road connectivity, and construction quality earned him recognition under the prestigious Yashasvi Sarpanch campaign jointly organized by Rajasthan Patrika & UltraTech Cement.",
+                ach_tag: "Milestones & Honors",
+                ach_heading: "Achievements & Recognition",
+                ach_sub: "Delivering measurable progress through dedication, collective leadership, and recognized excellence.",
+                vis_tag: "Future Roadmap",
+                vis_heading: "Vision for Longwala",
+                vis_sub: "A comprehensive four-pillar plan to make Gram Panchayat Longwala a model village in Rajasthan.",
+                gal_tag: "Public Life",
+                gal_heading: "Media & Events Gallery",
+                gal_f_all: "All",
+                gal_f_awards: "Awards",
+                gal_f_rallies: "Rallies & Meetings",
+                gal_f_leadership: "Leadership",
+                con_tag: "Citizen Connect",
+                con_heading: "Share a Suggestion or Grievance",
+                con_sub: "Every citizen of Gram Panchayat Longwala matters. Submit your development requests, ward issues, or feedback directly to the Sarpanch office.",
+                form_submit: "Submit to Sarpanch Office"
+            },
+            hi: {
+                nav_brand: "सुनील क्रान्ति",
+                nav_subbrand: "सरपंच लोंगवाला",
+                nav_home: "होम",
+                nav_about: "परिचय",
+                nav_achievements: "उपलब्धियां",
+                nav_vision: "विजन",
+                nav_gallery: "गैलरी",
+                nav_connect: "जन संवाद",
+                nav_contact: "संपर्क",
+                hero_badge: "ग्राम पंचायत लोंगवाला • पंचायत समिति सादुलशहर, राजस्थान",
+                hero_name: "सुनील कुमार क्रान्ति",
+                hero_title: "सरपंच, ग्राम पंचायत लोंगवाला | नेता, सरपंच संघ राजस्थान (SSR)",
+                hero_tagline: "ग्रामीण विकास, पारदर्शिता और लोंगवाला के प्रत्येक नागरिक के सशक्तिकरण के लिए समर्पित। किसानों, युवाओं और बुजुर्गों के साथ मिलकर एक समृद्ध एवं आत्मनिर्भर पंचायत का निर्माण।",
+                hero_cta_1: "समस्या / सुझाव भेजें",
+                hero_cta_2: "उपलब्धियां देखें",
+                stat1_title: "यशस्वी सरपंच",
+                stat1_sub: "पत्रिका एवं अल्ट्राटेक सम्मान",
+                stat2_title: "सक्रिय SSR नेता",
+                stat2_sub: "सरपंच संघ राजस्थान",
+                stat3_title: "सादुलशहर",
+                stat3_sub: "पंचायत समिति, राजस्थान",
+                stat4_title: "100% पारदर्शिता",
+                stat4_sub: "जवाबदेह जनसेवा",
+                about_tag: "नेतृत्व परिचय",
+                about_heading: "लोंगवाला के ज़मीनी विकास के लिए समर्पित",
+                about_p1: "सुनील कुमार क्रान्ति पंचायत समिति सादुलशहर (राजस्थान) के अंतर्गत ग्राम पंचायत लोंगवाला के लोकप्रिय एवं कर्मठ सरपंच हैं। वे अपने सरल स्वभाव और बुजुर्गों, किसानों तथा युवाओं के प्रति अटूट समर्पण के लिए जाने जाते हैं।",
+                about_p2: "वे सरपंच संघ राजस्थान (SSR) में सक्रिय भूमिका निभाते हुए पूरे प्रदेश के ग्रामीण जनप्रतिनिधियों की आवाज़ और अधिकारों को मजबूती से उठाते हैं। राज्य स्तरीय वरिष्ठ नेताओं और प्रशासनिक अधिकारियों के साथ संवाद कर वे क्षेत्र के विकास के लिए बजट व नीतिगत सहयोग सुनिश्चित करते हैं।",
+                about_p3: "ग्रामीण बुनियादी ढांचे, सड़क निर्माण और विकास कार्यों के लिए उन्हें राजस्थान पत्रिका और अल्ट्राटेक सीमेंट द्वारा संयुक्त रूप से प्रतिष्ठित 'यशस्वी सरपंच' सम्मान से नवाजा गया।",
+                ach_tag: "प्रमुख सम्मान",
+                ach_heading: "उपलब्धियां एवं सम्मान",
+                ach_sub: "समर्पण, सामूहिक नेतृत्व और विकास कार्यों के माध्यम से लोंगवाला को नई पहचान।",
+                vis_tag: "भविष्य की रूपरेखा",
+                vis_heading: "लोंगवाला के लिए विजन",
+                vis_sub: "ग्राम पंचायत लोंगवाला को राजस्थान की एक आदर्श पंचायत बनाने की चार-स्तरीय योजना।",
+                gal_tag: "जन जीवन",
+                gal_heading: "मीडिया एवं कार्यक्रम गैलरी",
+                gal_f_all: "सभी",
+                gal_f_awards: "सम्मान",
+                gal_f_rallies: "रैली एवं बैठकें",
+                gal_f_leadership: "नेतृत्व",
+                con_tag: "जन संवाद",
+                con_heading: "अपना सुझाव या समस्या साझा करें",
+                con_sub: "ग्राम पंचायत लोंगवाला के प्रत्येक नागरिक की आवाज़ महत्वपूर्ण है। अपने वार्ड की समस्या या विकास सुझाव सीधे सरपंच कार्यालय भेजें।",
+                form_submit: "सरपंच कार्यालय को भेजें"
+            }
+        };
+
+        let currentLang = 'en';
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+            document.getElementById('langLabel').innerText = currentLang === 'en' ? 'हिन्दी / EN' : 'EN / हिन्दी';
+        }
+    </script>
+</body>
+</html>
